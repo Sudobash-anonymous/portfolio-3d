@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Md Faiz Ahmad | 3D Cybersecurity Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light Mode Styles */
+        body.light-mode {
+            background: #f5f5f7;
+            color: #1a1a2e;
+        }
+
+        body.light-mode .navbar {
+            background: rgba(245, 245, 247, 0.9);
+            border-bottom-color: rgba(102, 126, 234, 0.5);
+        }
+
+        body.light-mode .nav-links a {
+            color: #1a1a2e;
+        }
+
+        body.light-mode .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(102, 126, 234, 0.3);
+            color: #1a1a2e;
+        }
+
+        body.light-mode .card p {
+            color: #333;
+        }
+
+        body.light-mode .skill-tag {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: rgba(102, 126, 234, 0.4);
+            color: #1a1a2e;
+        }
+
+        body.light-mode .hero-badge {
+            background: rgba(102, 126, 234, 0.15);
+            color: #1a1a2e;
+        }
+
+        body.light-mode .contact-info a {
+            color: #555;
+        }
+
+        body.light-mode footer {
+            background: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        body.light-mode .cert-item, 
+        body.light-mode .achievement-item {
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .blog-card {
+            background: white;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.3s ease;
+        }
+
+        body.light-mode canvas {
+            opacity: 0.6;
+        }
+
+        /* UI Overlay */
+        .content {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            border-radius: 50px;
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(102, 126, 234, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Download Button */
+        .download-resume {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .download-resume:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            color: #ccc;
+        }
+
+        body.light-mode .hero .tagline {
+            color: #555;
+        }
+
+        .hero .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-badge {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #667eea;
+        }
+
+        /* Social Links */
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        body.light-mode .social-icon {
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .section-header .underline {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 0.5rem auto 0;
+            border-radius: 3px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(20, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card .subtitle {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            border-left: 2px solid #667eea;
+            padding-left: 0.8rem;
+        }
+
+        body.light-mode .card .subtitle {
+            color: #666;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        /* Skills Tags */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+
+        /* Blog Cards */
+        .blog-card {
+            background: rgba(20, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            font-size: 0.8rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        body.light-mode .blog-title {
+            color: #1a1a2e;
+        }
+
+        .blog-excerpt {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        body.light-mode .blog-excerpt {
+            color: #666;
+        }
+
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Certification & Achievement Items */
+        .cert-item, .achievement-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cert-item strong, .achievement-item strong {
+            color: #667eea;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background: rgba(20, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        body.light-mode .contact-form-container {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: inherit;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        body.light-mode .form-group input,
+        body.light-mode .form-group textarea {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+
+        .form-message.error {
+            display: block;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        /* Live Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-size: 1.8rem;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: rgba(20, 20, 40, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .chat-box {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .chat-box.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 1rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .message {
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background: rgba(102, 126, 234, 0.2);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            gap: 0.5rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: inherit;
+        }
+
+        .chat-send {
+            background: #667eea;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            section { padding: 5rem 1rem 3rem; }
+            .chat-box { width: 300px; right: 0; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 10;
+            background: rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            padding: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.5);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <nav class="navbar">
+            <div class="logo">Faiz<span style="color:#667eea;">Ahmad</span></div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#blog">Blog</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+                <button class="download-resume" id="downloadResume">📄 Resume</button>
+            </div>
+        </nav>
+
+        <section id="home" class="hero">
+            <div>
+                <h1>Md Faiz Ahmad</h1>
+                <p class="tagline">Security Compliance Specialist | Penetration Tester | Blockchain Developer</p>
+                <div class="badge-container">
+                    <span class="hero-badge">🔒 NIST 800-171</span>
+                    <span class="hero-badge">🛡️ VAPT Expert</span>
+                    <span class="hero-badge">⛓️ Blockchain</span>
+                    <span class="hero-badge">🐧 Linux/Windows</span>
+                </div>
+                <div class="contact-info">
+                    <a href="mailto:mdfaizahmad678@gmail.com">📧 mdfaizahmad678@gmail.com</a>
+                    <a href="tel:+916203654830">📞 +91-6203654830</a>
+                    <a href="#">📍 Ranchi, Jharkhand</a>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon" onclick="alert('LinkedIn: https://www.linkedin.com/in/md-faiz-ahmad-6a7ab01bb/')">🔗</a>
+                    <a href="#" class="social-icon" onclick="alert('GitHub: github.com/mdfaizahmad')">🐙</a>
+                    <a href="#" class="social-icon" onclick="alert('Twitter: @mdfaizahmad')">🐦</a>
+                    <a href="#" class="social-icon" onclick="alert('YouTube: youtube.com/@QUANSIC')">📺</a>
+                    <a href="#" class="social-icon" onclick="alert('TryHackMe: top 5% profile')">💀</a>
+                    <a href="#" class="social-icon" onclick="alert('HackTheBox: mdfaizahmad')">⬛</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Education</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>B.E. Computer Science & Engineering</h3>
+                        <div class="subtitle">Chandigarh University, Punjab | 2020 - 2024</div>
+                        <p>CGPA: 7.1/10</p>
+                    </div>
+                    <div class="card">
+                        <h3>Intermediate (PCM)</h3>
+                        <div class="subtitle">Sri Chaitanya Jr College, Hyderabad | 2017 - 2019</div>
+                        <p>Percentage: 87%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Internship Experience</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Security Compliance Trainee</h3>
+                        <div class="subtitle">TIQHUB, Virginia | Sep 2024 - Jan 2025</div>
+                        <p>• Trained on Microsoft Admin Center (Intune, Entra, Azure, Purview, Teams)<br>
+                        • Hands-on experience with NIST 800-171 & other NIST frameworks<br>
+                        • Performed security gap analyses (current state → future state mapping)<br>
+                        • Documented findings in detailed compliance reports</p>
+                    </div>
+                    <div class="card">
+                        <h3>Security Intern</h3>
+                        <div class="subtitle">Senselearner Technology, Uttarakhand | June 2023 - July 2023</div>
+                        <p>• Led vulnerability assessments on 10+ web apps, reducing risks by 35%<br>
+                        • Assisted in 5+ penetration testing projects (SQLi, XSS vulnerabilities)<br>
+                        • Coordinated weekly security meetings, implemented 15 new measures<br>
+                        • Used Nmap & Burp Suite, decreased potential breaches by 15%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Technical Skills</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>💻 Programming Languages</h3>
+                        <div class="skills-cloud" style="margin-top:1rem">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Rust</span>
+                            <span class="skill-tag">Solidity</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>🛡️ Cybersecurity</h3>
+                        <div class="skills-cloud" style="margin-top:1rem">
+                            <span class="skill-tag">Vulnerability Assessment</span>
+                            <span class="skill-tag">Penetration Testing</span>
+                            <span class="skill-tag">Web App Security</span>
+                            <span class="skill-tag">NIST Frameworks</span>
+                            <span class="skill-tag">SIEM</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>🔧 Tools & Platforms</h3>
+                        <div class="skills-cloud" style="margin-top:1rem">
+                            <span class="skill-tag">Burp Suite</span>
+                            <span class="skill-tag">Nmap</span>
+                            <span class="skill-tag">Metasploit</span>
+                            <span class="skill-tag">Azure/Intune/Entra</span>
+                            <span class="skill-tag">Linux/Windows</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>⛓️ Blockchain</h3>
+                        <div class="skills-cloud" style="margin-top:1rem">
+                            <span class="skill-tag">Blockchain</span>
+                            <span class="skill-tag">Solidity</span>
+                            <span class="skill-tag">Ethereum</span>
+                            <span class="skill-tag">Smart Contracts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Projects</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" onclick="alert('Web Tester: Bug detection tool with Firebase real-time tracking')">
+                        <h3>🔍 Web Tester</h3>
+                        <div class="subtitle">HTML, CSS, JS, Firebase</div>
+                        <p>• Reduced post-launch defects by 30% via automated bug detection<br>
+                        • Real-time bug tracking with Firebase → 25% efficiency boost<br>
+                        • Optimized for large datasets → 40% scalability improvement</p>
+                    </div>
+                    <div class="card" onclick="alert('CodeGPT: AI-powered code completion platform')">
+                        <h3>🤖 CodeGPT</h3>
+                        <div class="subtitle">HTML, CSS, JS, OpenAI API</div>
+                        <p>• AI code completion → 20% faster development speed<br>
+                        • Multi-language support → 50% increased versatility<br>
+                        • Intuitive UI → 35% better user satisfaction<br>
+                        • Error handling → 15% fewer system failures</p>
+                    </div>
+                    <div class="card" onclick="alert('Steganography: Encrypted communication tool')">
+                        <h3>🔐 Steganography Tool</h3>
+                        <div class="subtitle">HTML, CSS, Python, Java</div>
+                        <p>• 40% increase in data concealing efficiency<br>
+                        • 50% improvement in data security during transmission<br>
+                        • Supports JPEG, MP3, PNG formats → 30% flexibility increase<br>
+                        • 20% reduction in steganalysis detection rates</p>
+                    </div>
+                    <div class="card" onclick="alert('E-Voting System: Blockchain-based voting platform')">
+                        <h3>🗳️ E-Voting System (Blockchain)</h3>
+                        <div class="subtitle">Blockchain, Solidity, Ethereum</div>
+                        <p>• 100% transparent & immutable votes via blockchain<br>
+                        • Smart contracts → 70% reduction in manual intervention<br>
+                        • Robust authentication → 60% better unauthorized access prevention<br>
+                        • 15% lower transaction fees, 99% uptime</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Cybersecurity Blog</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="cards-grid">
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <div class="blog-date">📅 January 15, 2025</div>
+                            <h3 class="blog-title">Understanding NIST 800-171: A Practical Guide</h3>
+                            <p class="blog-excerpt">A comprehensive breakdown of NIST 800-171 compliance requirements for defense contractors and how to implement them effectively...</p>
+                            <a href="#" class="read-more" onclick="alert('Full article: NIST 800-171 guide coming soon!')">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <div class="blog-date">📅 December 10, 2024</div>
+                            <h3 class="blog-title">Top 10 Web Application Vulnerabilities in 2024</h3>
+                            <p class="blog-excerpt">An updated look at OWASP Top 10 with real-world exploitation examples and mitigation strategies for each vulnerability type...</p>
+                            <a href="#" class="read-more" onclick="alert('Full article: Web App Vulnerabilities coming soon!')">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <div class="blog-date">📅 November 5, 2024</div>
+                            <h3 class="blog-title">Getting Started with Bug Bounty Hunting</h3>
+                            <p class="blog-excerpt">A beginner's roadmap to ethical hacking, choosing platforms, tools you need, and how to find your first valid bug...</p>
+                            <a href="#" class="read-more" onclick="alert('Full article: Bug Bounty Guide coming soon!')">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <div class="blog-date">📅 October 20, 2024</div>
+                            <h3 class="blog-title">Blockchain Security: Smart Contract Auditing 101</h3>
+                            <p class="blog-excerpt">Learn how to audit Ethereum smart contracts for common vulnerabilities like reentrancy, overflow, and access control issues...</p>
+                            <a href="#" class="read-more" onclick="alert('Full article: Smart Contract Auditing coming soon!')">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Certifications</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="cert-item"><strong>✅ Certified AppSec Practitioner (CAP)</strong> - Secops Group</div>
+                        <div class="cert-item"><strong>✅ Certified Network Security Practitioner (CNSP)</strong> - Secops Group</div>
+                        <div class="cert-item"><strong>✅ Certified SOC Analyst Foundation</strong> - SIEM-XERT</div>
+                        <div class="cert-item"><strong>✅ Certified Ethical Hacking Essential</strong> - CodeRed</div>
+                        <div class="cert-item"><strong>✅ IBM Cybersecurity Analyst</strong> - Coursera</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Achievements & Publications</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="two-columns">
+                    <div class="card">
+                        <h3>🏆 Achievements</h3>
+                        <div class="achievement-item">• Great AppSec Hackathon 2024 Participant - Security-focused solution for web vulnerabilities</div>
+                        <div class="achievement-item">• Top 5% Worldwide on TryHackMe & Hack The Box CTF platforms</div>
+                        <div class="achievement-item">• QUANSIC YouTube Channel - 250+ subscribers, cybersecurity tutorials</div>
+                    </div>
+                    <div class="card">
+                        <h3>📄 Publication</h3>
+                        <div class="achievement-item"><strong>Entertainment App using React JS</strong> - IINRD, April 2024</div>
+                        <p style="margin-top:0.5rem">Developed a media streaming app focusing on front-end scalability and efficiency using React.js</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Me</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="two-columns">
+                    <div class="contact-form-container">
+                        <h3 style="margin-bottom: 1.5rem; color: #667eea;">📬 Send a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Send Message ✉️</button>
+                            <div id="formMessage" class="form-message"></div>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3>📞 Get in Touch</h3>
+                        <div class="achievement-item" style="margin-top: 1rem;">
+                            <strong>Email:</strong><br>
+                            <a href="mailto:mdfaizahmad678@gmail.com" style="color: #667eea;">mdfaizahmad678@gmail.com</a>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+916203654830" style="color: #667eea;">+91-6203654830</a>
+                        </div>
+                        <div class="achievement-item">
+                            <strong>Location:</strong><br>
+                            Ranchi, Jharkhand, India
+                        </div>
+                        <div class="achievement-item">
+                            <strong>Best Time to Reach:</strong><br>
+                            Weekdays 10 AM - 6 PM IST
+                        </div>
+                        <div class="skills-cloud" style="margin-top: 1.5rem;">
+                            <span class="skill-tag">💼 Open for Opportunities</span>
+                            <span class="skill-tag">🔒 Security Consulting</span>
+                            <span class="skill-tag">⛓️ Blockchain Projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Md Faiz Ahmad | Cybersecurity & Blockchain Portfolio | Built with Three.js</p>
+        </footer>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chatButton">
+            💬
+        </div>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <span>🤖 Security Assistant</span>
+                <span class="chat-close" id="chatClose">✕</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">👋 Hi! I'm Faiz's AI assistant. Ask me about his experience, skills, or projects!</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+                <button class="chat-send" id="chatSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+        </svg>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- Setup Scene, Camera, Renderer ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0a0a0a);
+        scene.fog = new THREE.FogExp2(0x0a0a0a, 0.0015);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 1.5, 9);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        document.body.appendChild(renderer.domElement);
+
+        // --- Lighting ---
+        const ambientLight = new THREE.AmbientLight(0x404060);
+        scene.add(ambientLight);
+
+        const mainLight = new THREE.DirectionalLight(0xffffff, 1);
+        mainLight.position.set(5, 10, 7);
+        mainLight.castShadow = true;
+        scene.add(mainLight);
+
+        const fillLight = new THREE.PointLight(0x4466cc, 0.3);
+        fillLight.position.set(0, -2, 0);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(0xff66aa, 0.4);
+        rimLight.position.set(-2, 2, -5);
+        scene.add(rimLight);
+
+        const backLight = new THREE.PointLight(0x667eea, 0.5);
+        backLight.position.set(3, 2, -4);
+        scene.add(backLight);
+
+        // --- Central 3D Object ---
+        const geometry = new THREE.IcosahedronGeometry(1.3, 1);
+        const material = new THREE.MeshStandardMaterial({
+            color: 0x3a3a6e,
+            emissive: 0x1a1a3e,
+            roughness: 0.4,
+            metalness: 0.7,
+            wireframe: false
+        });
+        const coreMesh = new THREE.Mesh(geometry, material);
+        coreMesh.castShadow = true;
+        scene.add(coreMesh);
+
+        const wireframeMat = new THREE.MeshBasicMaterial({
+            color: 0x667eea,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.4
+        });
+        const wireframeMesh = new THREE.Mesh(geometry, wireframeMat);
+        wireframeMesh.scale.setScalar(1.03);
+        scene.add(wireframeMesh);
+
+        const glowSphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.7, 32, 32),
+            new THREE.MeshStandardMaterial({ color: 0x88aaff, emissive: 0x3355aa, emissiveIntensity: 0.6, transparent: true, opacity: 0.5 })
+        );
+        scene.add(glowSphere);
+
+        // --- Orbiting Particles ---
+        const particleCount = 1200;
+        const particleGeometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount; i++) {
+            const radius = 2.0 + Math.random() * 0.8;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i*3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i*3+1] = radius * Math.sin(phi) * Math.sin(theta);
+            positions[i*3+2] = radius * Math.cos(phi);
+            
+            colors[i*3] = 0.6 + Math.random() * 0.4;
+            colors[i*3+1] = 0.2 + Math.random() * 0.3;
+            colors[i*3+2] = 0.5 + Math.random() * 0.5;
+        }
+        particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const particleMaterial = new THREE.PointsMaterial({ size: 0.025, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending });
+        const particles = new THREE.Points(particleGeometry, particleMaterial);
+        scene.add(particles);
+
+        // --- Starfield Background ---
+        const starCount = 2000;
+        const starGeometry = new THREE.BufferGeometry();
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            starPositions[i*3] = (Math.random() - 0.5) * 300;
+            starPositions[i*3+1] = (Math.random() - 0.5) * 150;
+            starPositions[i*3+2] = (Math.random() - 0.5) * 100 - 50;
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.5 });
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // --- Rotating Rings ---
+        const ringGeo = new THREE.TorusGeometry(1.8, 0.04, 128, 400);
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0xff4466, emissive: 0x441122 });
+        const ring1 = new THREE.Mesh(ringGeo, ringMat);
+        ring1.rotation.x = Math.PI / 2;
+        scene.add(ring1);
+
+        const ring2Geo = new THREE.TorusGeometry(2.0, 0.03, 128, 400);
+        const ring2Mat = new THREE.MeshStandardMaterial({ color: 0x44aaff, emissive: 0x004466 });
+        const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+        ring2.rotation.z = Math.PI / 3;
+        ring2.rotation.x = Math.PI / 4;
+        scene.add(ring2);
+
+        // --- Data Nodes ---
+        const nodeGroup = new THREE.Group();
+        const nodePositions = [
+            [-2.2, 1.5, 1.8], [2.0, 1.2, -1.5], [-1.5, -1.8, 2.0], [1.8, -1.0, -2.0],
+            [2.5, 0.5, 0.8], [-2.0, -1.0, -1.5], [0, 2.2, 1.2], [0.5, -2.0, 1.5]
+        ];
+        nodePositions.forEach(pos => {
+            const boxGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
+            const boxMat = new THREE.MeshStandardMaterial({ color: 0xff6688, emissive: 0x441122 });
+            const cube = new THREE.Mesh(boxGeo, boxMat);
+            cube.position.set(pos[0], pos[1], pos[2]);
+            nodeGroup.add(cube);
+        });
+        scene.add(nodeGroup);
+
+        // --- Mouse Interaction ---
+        let mouseX = 0, mouseY = 0;
+        let targetRotX = 0, targetRotY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+            targetRotY = mouseX * 0.3;
+            targetRotX = mouseY * 0.2;
+        });
+
+        // --- Scroll Animation ---
+        let scrollPercent = 0;
+        window.addEventListener('scroll', () => {
+            scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            coreMesh.scale.setScalar(1 + scrollPercent * 0.08);
+            wireframeMesh.scale.setScalar(1.03 + scrollPercent * 0.05);
+            glowSphere.scale.setScalar(1 + scrollPercent * 0.1);
+        });
+
+        // --- Resize Handler ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- Animation Loop ---
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            coreMesh.rotation.y = time * 0.3;
+            coreMesh.rotation.x = Math.sin(time * 0.2) * 0.15;
+            wireframeMesh.rotation.copy(coreMesh.rotation);
+            glowSphere.rotation.y = time * 0.2;
+
+            ring1.rotation.z += 0.008;
+            ring1.rotation.y += 0.005;
+            ring2.rotation.x += 0.006;
+            ring2.rotation.z += 0.007;
+
+            particles.rotation.y += 0.002;
+            particles.rotation.x = Math.sin(time * 0.15) * 0.1;
+            stars.rotation.y += 0.0003;
+            nodeGroup.rotation.y = time * 0.1;
+            nodeGroup.rotation.x = Math.sin(time * 0.2) * 0.1;
+
+            backLight.intensity = 0.4 + Math.sin(time * 2.5) * 0.2;
+            rimLight.intensity = 0.3 + Math.sin(time * 1.8) * 0.15;
+
+            camera.position.x += (targetRotY * 1.0 - camera.position.x) * 0.04;
+            camera.position.y += (-targetRotX * 0.6 - camera.position.y) * 0.04;
+            camera.lookAt(0, 0, 0);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // ========== INTERACTIVE FEATURES ==========
+        
+        // 1. Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let isDarkMode = true;
+        
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.body.classList.remove('light-mode');
+                themeToggle.innerHTML = '🌙 Dark';
+                scene.background.setHex(0x0a0a0a);
+                scene.fog.color.setHex(0x0a0a0a);
+            } else {
+                document.body.classList.add('light-mode');
+                themeToggle.innerHTML = '☀️ Light';
+                scene.background.setHex(0xf5f5f7);
+                scene.fog.color.setHex(0xf5f5f7);
+            }
+        });
+
+        // 2. Download Resume Button
+        const downloadBtn = document.getElementById('downloadResume');
+        downloadBtn.addEventListener('click', () => {
+            const resumeContent = `MD FAIZ AHMAD - Cybersecurity Professional
+================================
+Email: mdfaizahmad678@gmail.com | Phone: +91-6203654830
+
+EDUCATION
+---------
+• B.E. Computer Science - Chandigarh University (2020-2024) | CGPA: 7.1
+• Intermediate (PCM) - 87%
+
+INTERNSHIPS
+-----------
+• Security Compliance Trainee - TIQHUB (Sep 2024 - Jan 2025)
+  - NIST 800-171 compliance, Microsoft Admin Center
+• Security Intern - Senselearner Technology (June 2023 - July 2023)
+  - VAPT on 10+ web apps, SQLi/XSS discovery
+
+SKILLS
+------
+• Languages: C++, Python, JavaScript, Rust, Solidity
+• Security: VAPT, NIST Frameworks, SIEM
+• Tools: Burp Suite, Nmap, Metasploit, Azure
+
+CERTIFICATIONS: CAP, CNSP, SOC Analyst, CEH, IBM Cybersecurity
+
+Find my full portfolio at: https://your-portfolio.com`;
+            
+            const blob = new Blob([resumeContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Md_Faiz_Ahmad_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            const btn = document.getElementById('downloadResume');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Downloaded!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        });
+
+        // 3. Contact Form Handler
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                formMessage.className = 'form-message error';
+                formMessage.innerHTML = '❌ Please fill in all fields!';
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                }, 3000);
+                return;
+            }
+            
+            const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+            submissions.push({ name, email, message, date: new Date().toISOString() });
+            localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+            
+            const mailtoLink = `mailto:mdfaizahmad678@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            
+            formMessage.className = 'form-message success';
+            formMessage.innerHTML = '✅ Message saved! Redirecting...';
+            
+            setTimeout(() => {
+                window.location.href = mailtoLink;
+                contactForm.reset();
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                }, 2000);
+            }, 1000);
+        });
+
+        // 4. Live Chat Widget
+        const chatButton = document.getElementById('chatButton');
+        const chatBox = document.getElementById('chatBox');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatButton.addEventListener('click', () => {
+            chatBox.classList.toggle('open');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatBox.classList.remove('open');
+        });
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+            if (msg.includes('experience') || msg.includes('intern')) {
+                return "Faiz has interned at TIQHUB (NIST compliance) and Senselearner Technology (VAPT). He led assessments on 10+ web apps!";
+            } else if (msg.includes('skill') || msg.includes('technolog')) {
+                return "His skills include Python, JavaScript, Rust, Solidity, Burp Suite, Nmap, Metasploit, and blockchain development!";
+            } else if (msg.includes('project')) {
+                return "He's built Web Tester, CodeGPT (AI), Steganography tool, and a Blockchain E-Voting system!";
+            } else if (msg.includes('certification') || msg.includes('cert')) {
+                return "He holds CAP, CNSP, SOC Analyst, CEH, and IBM Cybersecurity certifications!";
+            } else if (msg.includes('contact') || msg.includes('email')) {
+                return "You can email him at mdfaizahmad678@gmail.com or use the contact form above!";
+            } else if (msg.includes('hello') || msg.includes('hi')) {
+                return "Hello! I'm here to help you learn about Faiz's cybersecurity expertise. Ask me anything!";
+            } else {
+                return "Thanks for your interest! For specific questions, feel free to email Faiz directly or use the contact form.";
+            }
+        }
+
+        function sendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+            
+            addMessage(userMessage, true);
+            chatInput.value = '';
+            
+            setTimeout(() => {
+                const botResponse = getBotResponse(userMessage);
+                addMessage(botResponse, false);
+            }, 500);
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        console.log('🚀 3D Cybersecurity Portfolio | All Features Active | Live Chat Ready');
+    </script>
+</body>
+</html>
